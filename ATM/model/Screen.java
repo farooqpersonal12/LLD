@@ -62,6 +62,10 @@ public class Screen {
         System.out.println("New ballance: "+ballance);
     }
 
+    public void DisplayWithdrawFailure(){
+        System.out.println("Transaction tarminted. Insuficient balance.");
+    }
+
     
 
 }

@@ -19,7 +19,7 @@ public class ATM {
     private BankService bankService;
 
     public ATM(String atmID, ATMstate currentstate, CardReader cardReader, Keypad keypad, Screen screen,
-            CashDispenser cashDispenser, ReceiptPrinter receiptPrinter, BankServivce bankServivce, Card card) {
+            CashDispenser cashDispenser, ReceiptPrinter receiptPrinter, BankService bankServivce, Card card) {
         this.atmID = atmID;
         Currentstate = currentstate;
         this.cardReader = cardReader;
@@ -70,6 +70,7 @@ public class ATM {
 
     public boolean validateCard(Card card) {
         boolean isValidCard = bankService.validateCard(card);
+        return  isValidCard;
     }
 
     public CardReader getCardReader() {
@@ -87,4 +88,14 @@ public class ATM {
     public BankService getBankService() {
         return bankService;
     }
+
+    public CashDispenser getCashDispenser() {
+        return cashDispenser;
+    }
+
+    public ReceiptPrinter getReceiptPrinter() {
+        return receiptPrinter;
+    }
+
+    
 }

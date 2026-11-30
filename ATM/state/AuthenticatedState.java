@@ -36,12 +36,13 @@ public class AuthenticatedState implements ATMstate {
         boolean success = atm.getBankService()
                 .withdraw(atm.getBankService().getBankAccount(atm.getCardReader().getCard()), amount);
         if (success) {
+            
             BankAccount account = atm.getBankService()
                     .getBankAccount(atm.getCardReader().getCard());
             BigDecimal newBalance = atm.getBankService().checkBalance(account);
             atm.getScreen().DisplaySuccessfullWithdrawMessage(amount, newBalance);
-        }else{
-            
+        } else {
+            atm.getScreen().DisplayWithdrawFailure();
         }
     }
 
