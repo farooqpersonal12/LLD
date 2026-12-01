@@ -2,8 +2,10 @@ package state;
 
 import java.math.BigDecimal;
 
+import enums.TransactionStatus;
+import enums.TransactionType;
 import main.ATM;
-import model.bank.BankAccount;
+import model.Transaction;
 
 public class AuthenticatedState implements ATMstate {
 
@@ -25,30 +27,58 @@ public class AuthenticatedState implements ATMstate {
 
     @Override
     public void checkBalance() {
-
+        Transaction transaction = new Transaction(TransactionType.BALANCE_INQUIRY, null,
+                atm.getBankService().getBankAccount(atm.getCardReader().getCard()));
         BigDecimal balance = atm.getBankService()
                 .checkBalance(atm.getBankService().getBankAccount(atm.getCardReader().getCard()));
         atm.getScreen().DisplayBalance(balance);
+        atm.getReceiptPrinter().printReceipt(atm.getBankService().getBankAccount(atm.getCardReader().getCard()),
+                transaction);
+        atm.setState(new ProcessingState(atm));
     }
 
     @Override
     public void withdraw(BigDecimal amount) {
+
         boolean success = atm.getBankService()
                 .withdraw(atm.getBankService().getBankAccount(atm.getCardReader().getCard()), amount);
+        Transaction transaction = new Transaction(TransactionType.WITHDRAWAL, amount,
+                atm.getBankService().getBankAccount(atm.getCardReader().getCard()));
+        transaction.updateStatus(TransactionStatus.PROCESSING);
         if (success) {
-            
-            BankAccount account = atm.getBankService()
-                    .getBankAccount(atm.getCardReader().getCard());
-            BigDecimal newBalance = atm.getBankService().checkBalance(account);
+            BigDecimal newBalance = atm.getBankService()
+                    .checkBalance(atm.getBankService().getBankAccount(atm.getCardReader().getCard()));
+
             atm.getScreen().DisplaySuccessfullWithdrawMessage(amount, newBalance);
+            transaction.updateStatus(TransactionStatus.SUCCESS);
+            atm.getReceiptPrinter().printReceipt(atm.getBankService().getBankAccount(atm.getCardReader().getCard()),
+                    transaction);
+            atm.setState(new ProcessingState(atm));
         } else {
             atm.getScreen().DisplayWithdrawFailure();
+            transaction.updateStatus(TransactionStatus.FAILED);
+            ejectCard();
         }
     }
 
     @Override
     public void deposit(BigDecimal amount) {
-        atm.getBankService().deposit(atm.getBankService().getBankAccount(atm.getCardReader().getCard()), amount);
+        Transaction transaction = new Transaction(TransactionType.DEPOSIT, amount,
+                atm.getBankService().getBankAccount(atm.getCardReader().getCard()));
+        transaction.updateStatus(TransactionStatus.PROCESSING);
+        boolean success = atm.getBankService()
+                .deposit(atm.getBankService().getBankAccount(atm.getCardReader().getCard()), amount);
+        if (success) {
+            atm.getScreen().DisplayDepositSuccessfull(amount);
+            transaction.updateStatus(TransactionStatus.SUCCESS);
+            atm.getReceiptPrinter().printReceipt(atm.getBankService().getBankAccount(atm.getCardReader().getCard()),
+                    transaction);
+            atm.setState(new ProcessingState(atm));
+        } else {
+            transaction.updateStatus(TransactionStatus.FAILED);
+            atm.getScreen().DisplayDepositeFailure();
+            ejectCard();
+        }
     }
 
     @Override

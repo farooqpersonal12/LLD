@@ -43,7 +43,7 @@ public class SBI implements BankService {
                 if (bankAccount.getAccountNumber() == account.getAccountNumber()) {
                     boolean despense = atm.getCashDispenser().dispenseCash(amount);
                     boolean isUpdted = updatebalance(bankAccount, amount);
-                    return isUpdted;
+                    return isUpdted && despense;
                 }
             }
         }
@@ -59,8 +59,14 @@ public class SBI implements BankService {
 
     @Override
     public boolean deposit(BankAccount account, BigDecimal amount) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'deposit'");
+        
+        for (BankAccount bankAccount : accounts) {
+            if (bankAccount.getAccountNumber() == account.getAccountNumber()) {
+                updatebalance(bankAccount, amount);
+                return true;
+            }
+        }
+        return false;
     }
 
     @Override
@@ -74,10 +80,5 @@ public class SBI implements BankService {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'getBankAccount'");
     }
-
-    // @Override
-    // public BankAccount getBankAccount(Card card) {
-
-    // }
 
 }

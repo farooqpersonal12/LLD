@@ -51,21 +51,27 @@ public class Screen {
     public void DisplayInvalidAmountEnterMessage() {
         System.out.println("Invalid amount. Please enter a number.");
     }
-    
-    public void DisplayBalance(BigDecimal amount){
-        System.out.println("Available balance: "+amount);
+
+    public void DisplayBalance(BigDecimal amount) {
+        System.out.println("Available balance: " + amount);
     }
 
-    public void DisplaySuccessfullWithdrawMessage(BigDecimal withdrawl,Object ballance){
+    public void DisplaySuccessfullWithdrawMessage(BigDecimal withdrawl, Object ballance) {
         System.out.println("Withdrawl successfull.");
-        System.out.println("Withdrawl amount : "+withdrawl);
-        System.out.println("New ballance: "+ballance);
+        System.out.println("Withdrawl amount : " + withdrawl);
+        System.out.println("New ballance: " + ballance);
     }
 
-    public void DisplayWithdrawFailure(){
+    public void DisplayWithdrawFailure() {
         System.out.println("Transaction tarminted. Insuficient balance.");
     }
 
-    
+    public void DisplayDepositSuccessfull(BigDecimal amount) {
+        System.out.println("Deposite Succesfull, amount : " + amount);
+    }
+
+    public void DisplayDepositeFailure() {
+        System.out.println("Deposite Failed. Please try after some times");
+    }
 
 }
