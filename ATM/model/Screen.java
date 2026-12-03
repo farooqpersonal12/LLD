@@ -33,7 +33,7 @@ public class Screen {
 
     }
 
-    public void DisplayTransactionTpres() {
+    public void DisplayTransactionTypes() {
         System.out.println("1.Check Balance");
         System.out.println("2.Withdraw");
         System.out.println("3.Deposite");

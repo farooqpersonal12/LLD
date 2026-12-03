@@ -1,6 +1,7 @@
 package main;
 
 import java.math.BigDecimal;
+import java.util.UUID;
 
 import model.*;
 import model.bank.*;
@@ -18,9 +19,9 @@ public class ATM {
 
     private BankService bankService;
 
-    public ATM(String atmID, ATMstate currentstate, CardReader cardReader, Keypad keypad, Screen screen,
+    public ATM(ATMstate currentstate, CardReader cardReader, Keypad keypad, Screen screen,
             CashDispenser cashDispenser, ReceiptPrinter receiptPrinter, BankService bankServivce, Card card) {
-        this.atmID = atmID;
+        this.atmID = UUID.randomUUID().toString();
         Currentstate = currentstate;
         this.cardReader = cardReader;
         this.keypad = keypad;
