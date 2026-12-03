@@ -18,12 +18,12 @@ public class ProcessingState implements ATMstate {
 
     @Override
     public void insertCard() {
-        throw new UnsupportedOperationException("Unimplemented method 'insertCard'");
+        atm.getScreen().DisplayInvalidOperation();
     }
 
     @Override
     public void enterPin() {
-        throw new UnsupportedOperationException("Unimplemented method 'enterPin'");
+        atm.getScreen().DisplayInvalidOperation();
     }
 
     @Override
@@ -70,7 +70,7 @@ public class ProcessingState implements ATMstate {
             transaction.updateStatus(TransactionStatus.SUCCESS);
             atm.getReceiptPrinter().printReceipt(atm.getBankService().getBankAccount(atm.getCardReader().getCard()),
                     transaction);
-            atm.setState(new ProcessingState(atm, transaction));
+            atm.setState(new AuthenticatedState(atm));
         } else {
             transaction.updateStatus(TransactionStatus.FAILED);
             atm.getScreen().DisplayDepositeFailure();

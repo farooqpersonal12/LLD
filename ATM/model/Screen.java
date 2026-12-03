@@ -4,6 +4,10 @@ import java.math.BigDecimal;
 
 public class Screen {
 
+    public void DisplayInvalidOperation() {
+        System.out.println("Selected Invalid Operation in this state");
+    }
+
     public void DisplayCardAccepted() {
         System.out.println("Card accepted. Please enter your PIN.");
     }

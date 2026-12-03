@@ -35,22 +35,22 @@ public class IdleState implements ATMstate {
 
     @Override
     public void enterPin() {
-        throw new UnsupportedOperationException("Unimplemented method 'enterPin'");
+        atm.getScreen().DisplayInvalidOperation();
     }
 
     @Override
     public void checkBalance() {
-        throw new UnsupportedOperationException("Unimplemented method 'checkBalance'");
+        atm.getScreen().DisplayInvalidOperation();
     }
 
     @Override
     public void withdraw(BigDecimal amount) {
-        throw new UnsupportedOperationException("Unimplemented method 'withdraw'");
+        atm.getScreen().DisplayInvalidOperation();
     }
 
     @Override
     public void deposit(BigDecimal amount) {
-        throw new UnsupportedOperationException("Unimplemented method 'deposit'");
+        atm.getScreen().DisplayInvalidOperation();
     }
 
     @Override

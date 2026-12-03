@@ -14,18 +14,18 @@ public class CardInsertedState implements ATMstate {
 
     @Override
     public void insertCard() {
-        throw new UnsupportedOperationException("Unimplemented method 'insertCard'");
+        atm.getScreen().DisplayInvalidOperation();
     }
 
     @Override
     public void enterPin() {
         String PIN = atm.getKeypad().takeInput();
 
-        if (atm.getBankService().authenticatePin(atm.getCardReader().readCard(), PIN)) {
+        if (atm.getBankService().authenticatePin(atm.getCardReader().getCard(), PIN)) {
             atm.getScreen().DisplayPINAuthenticatedMessage();
             atm.setState(new AuthenticatedState(atm));
             atm.getScreen().DisplayTransaction();
-        }else{
+        } else {
             atm.getScreen().DisplayIncorrectPINMessage();
             ejectCard();
         }
@@ -33,17 +33,17 @@ public class CardInsertedState implements ATMstate {
 
     @Override
     public void checkBalance() {
-        throw new UnsupportedOperationException("Unimplemented method 'checkBalance'");
+        atm.getScreen().DisplayInvalidOperation();
     }
 
     @Override
     public void withdraw(BigDecimal amount) {
-        throw new UnsupportedOperationException("Unimplemented method 'withdraw'");
+        atm.getScreen().DisplayInvalidOperation();
     }
 
     @Override
     public void deposit(BigDecimal amount) {
-        throw new UnsupportedOperationException("Unimplemented method 'deposit'");
+        atm.getScreen().DisplayInvalidOperation();
     }
 
     @Override

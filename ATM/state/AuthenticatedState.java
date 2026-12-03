@@ -16,12 +16,12 @@ public class AuthenticatedState implements ATMstate {
 
     @Override
     public void insertCard() {
-        throw new UnsupportedOperationException("Unimplemented method 'insertCard'");
+        atm.getScreen().DisplayInvalidOperation();
     }
 
     @Override
     public void enterPin() {
-        throw new UnsupportedOperationException("Unimplemented method 'enterPin'");
+        atm.getScreen().DisplayInvalidOperation();
     }
 
     @Override
@@ -29,7 +29,7 @@ public class AuthenticatedState implements ATMstate {
         Transaction transaction = new Transaction(TransactionType.BALANCE_INQUIRY, null,
                 atm.getBankService().getBankAccount(atm.getCardReader().getCard()));
         atm.setState(new ProcessingState(atm, transaction));
-        ejectCard();
+        atm.checkBalance();
     }
 
     @Override
@@ -37,7 +37,7 @@ public class AuthenticatedState implements ATMstate {
         Transaction transaction = new Transaction(TransactionType.WITHDRAWAL, amount,
                 atm.getBankService().getBankAccount(atm.getCardReader().getCard()));
         atm.setState(new ProcessingState(atm, transaction));
-        ejectCard();
+        atm.withdraw(amount);
     }
 
     @Override
@@ -45,8 +45,7 @@ public class AuthenticatedState implements ATMstate {
         Transaction transaction = new Transaction(TransactionType.DEPOSIT, amount,
                 atm.getBankService().getBankAccount(atm.getCardReader().getCard()));
         atm.setState(new ProcessingState(atm, transaction));
-        atm.setState(new ProcessingState(atm, transaction));
-        ejectCard();
+        atm.deposit(amount);
     }
 
     @Override
